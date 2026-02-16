@@ -33,7 +33,8 @@ bash
 Copy code
 docker compose up -d --build
 3 Open in browser
-arduino
+
+
 Copy code
 http://localhost:3050
 You now have a local Prolog web interface running 
