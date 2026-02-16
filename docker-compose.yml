@@ -1,0 +1,11 @@
+﻿services:
+  prolog:
+    build: .
+    container_name: prolog-kb
+    working_dir: /app
+    volumes:
+      - ./src:/app
+    ports:
+      - "3050:3050"
+    tty: true
+    stdin_open: true

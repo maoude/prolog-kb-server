@@ -1,0 +1,237 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prolog Knowledge Base — Dr. Mohamad Aoude</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --lu-red:   #C8102E;  --lu-dark:  #8B0000;  --lu-gold: #C5A028;
+      --bg:       #0f1117;  --surface:  #1a1d27;  --surface2:#21253a;
+      --border:   #2e3250;  --text:     #e6e8f0;  --muted:   #7b80a0;
+      --accent:   #5b8ef0;  --green:    #3ecf8e;
+      --radius:   12px;     --shadow:   0 4px 24px rgba(0,0,0,.5);
+    }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:flex; flex-direction:column; }
+
+    /* HEADER */
+    header { background:linear-gradient(135deg,var(--lu-dark) 0%,#2a0a0a 60%,#1a0d30 100%); border-bottom:3px solid var(--lu-red); }
+    .header-inner { max-width:1240px; margin:0 auto; padding:22px 28px; display:flex; align-items:center; gap:20px; }
+    .crest { width:70px; height:70px; background:#fff; border-radius:50%; display:flex; flex-direction:column; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 0 0 3px var(--lu-gold),0 0 0 7px rgba(197,160,40,.2); }
+    .crest-top  { font-size:7px; font-weight:700; color:var(--lu-dark); letter-spacing:.06em; text-transform:uppercase; }
+    .crest-init { font-size:24px; font-weight:800; color:var(--lu-red); line-height:1; }
+    .crest-bot  { font-size:6.5px; font-weight:600; color:var(--lu-dark); text-align:center; line-height:1.3; }
+    .header-info h1 { font-size:1.55rem; font-weight:700; color:#fff; letter-spacing:-.01em; line-height:1.2; }
+    .header-info h1 span { color:var(--lu-gold); }
+    .subtitle { font-size:.83rem; color:rgba(255,255,255,.62); margin-top:5px; }
+    .subtitle strong { color:rgba(255,255,255,.85); font-weight:500; }
+    .badge-bar { display:flex; gap:8px; margin-top:11px; flex-wrap:wrap; }
+    .badge { display:inline-flex; align-items:center; gap:5px; font-size:.7rem; font-weight:600; letter-spacing:.04em; padding:3px 11px; border-radius:20px; text-transform:uppercase; }
+    .badge-red   { background:rgba(200,16,46,.18);  color:#ff6b81; border:1px solid rgba(200,16,46,.4); }
+    .badge-blue  { background:rgba(91,142,240,.14); color:#93b4f7; border:1px solid rgba(91,142,240,.35); }
+    .badge-green { background:rgba(62,207,142,.12); color:#3ecf8e; border:1px solid rgba(62,207,142,.3); }
+
+    /* MAIN */
+    main { flex:1; max-width:1240px; width:100%; margin:0 auto; padding:28px 28px 0; }
+    .intro-bar { background:var(--surface2); border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:var(--radius); padding:12px 18px; margin-bottom:24px; font-size:.88rem; color:var(--muted); line-height:1.65; }
+    .intro-bar strong { color:var(--text); }
+    .intro-bar code { font-family:'JetBrains Mono',monospace; background:rgba(91,142,240,.12); padding:1px 6px; border-radius:4px; color:#93b4f7; font-size:.82em; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media(max-width:800px){.grid{grid-template-columns:1fr;}}
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--shadow); display:flex; flex-direction:column; overflow:hidden; }
+    .card-header { display:flex; align-items:center; gap:10px; padding:13px 18px; background:var(--surface2); border-bottom:1px solid var(--border); }
+    .icon { width:30px; height:30px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:15px; }
+    .icon-kb  { background:rgba(91,142,240,.15); }
+    .icon-q   { background:rgba(197,160,40,.15); }
+    .icon-out { background:rgba(62,207,142,.13); }
+    .card-header h3 { font-size:.9rem; font-weight:600; color:var(--text); }
+    .card-desc { font-size:.74rem; color:var(--muted); margin-left:auto; }
+    .card-body { padding:16px; flex:1; }
+
+    /* INPUTS */
+    textarea, input[type="text"] { width:100%; background:#0c0e16; border:1px solid var(--border); border-radius:8px; color:#c9d1f7; font-family:'JetBrains Mono',monospace; font-size:.82rem; padding:12px 14px; resize:vertical; outline:none; transition:border-color .2s,box-shadow .2s; line-height:1.65; }
+    textarea:focus, input[type="text"]:focus { border-color:var(--accent); box-shadow:0 0 0 3px rgba(91,142,240,.12); }
+    textarea { min-height:260px; }
+    .query-row { display:flex; gap:10px; margin-top:14px; }
+    .query-row input { flex:1; }
+
+    /* BUTTON */
+    #btn { padding:10px 22px; background:linear-gradient(135deg,var(--lu-red),#e0354e); color:#fff; font-family:'Inter',sans-serif; font-size:.85rem; font-weight:600; border:none; border-radius:8px; cursor:pointer; white-space:nowrap; box-shadow:0 4px 14px rgba(200,16,46,.38); transition:opacity .2s,transform .1s; }
+    #btn:hover  { opacity:.9; }
+    #btn:active { transform:scale(.97); }
+    #btn:disabled { opacity:.5; cursor:wait; }
+
+    /* OUTPUT */
+    pre#out { background:#090b12; font-family:'JetBrains Mono',monospace; font-size:.82rem; padding:16px; min-height:190px; border-radius:8px; white-space:pre-wrap; word-break:break-word; line-height:1.7; border:1px solid var(--border); color:var(--muted); }
+    pre#out.ok  { color:var(--green); }
+    pre#out.err { color:#ff6b81; }
+
+    /* STATUS PILL */
+    #pill { margin-left:auto; display:inline-flex; align-items:center; gap:6px; font-size:.72rem; font-weight:600; padding:3px 10px; border-radius:20px; transition:all .25s; }
+    #pill.idle { background:rgba(123,128,160,.1); color:var(--muted); border:1px solid var(--border); }
+    #pill.run  { background:rgba(197,160,40,.12); color:var(--lu-gold); border:1px solid rgba(197,160,40,.3); }
+    #pill.ok   { background:rgba(62,207,142,.12); color:var(--green);   border:1px solid rgba(62,207,142,.3); }
+    #pill.err  { background:rgba(255,107,129,.1); color:#ff6b81;        border:1px solid rgba(255,107,129,.3); }
+    .dot { width:7px; height:7px; border-radius:50%; background:currentColor; display:inline-block; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.25} }
+    .pulse { animation:pulse 1s ease-in-out infinite; }
+
+    /* FOOTER */
+    footer { margin-top:32px; border-top:1px solid var(--border); background:var(--surface); padding:20px 28px; }
+    .footer-inner { max-width:1240px; margin:0 auto; text-align:center; display:flex; flex-direction:column; gap:6px; }
+    footer p { font-size:.78rem; color:var(--muted); line-height:1.55; }
+    footer a { color:var(--accent); text-decoration:none; }
+    footer a:hover { text-decoration:underline; }
+    .footer-lu { font-size:.8rem; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:rgba(255,255,255,.4); }
+    .license-block { font-size:.73rem; color:rgba(255,255,255,.22); font-family:'JetBrains Mono',monospace; line-height:1.5; margin-top:4px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="crest">
+      <span class="crest-top">Lebanese</span>
+      <span class="crest-init">LU</span>
+      <span class="crest-bot">University<br>جامعة لبنانية</span>
+    </div>
+    <div class="header-info">
+      <h1>Prolog <span>Knowledge Base</span> &amp; Query Interface</h1>
+      <p class="subtitle">
+        <strong>Dr. Mohamad Aoude</strong>
+        &nbsp;·&nbsp;
+        Lebanese University — Faculty of Engineering
+      </p>
+      <div class="badge-bar">
+        <span class="badge badge-red">⚙ SWI-Prolog</span>
+        <span class="badge badge-blue">🔬 AI &amp; Logic Programming</span>
+        <span class="badge badge-green">✓ MIT Open Source</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="intro-bar">
+    <strong>How to use:</strong>&nbsp; Write your Prolog <strong>facts &amp; rules</strong> in the Knowledge Base editor.
+    Enter a <strong>query</strong> and press <em>Run Query</em> (or hit <kbd>Enter</kbd>).
+    Results return as JSON with all variable bindings — e.g. <code>grandparent(ali, Who).</code>
+  </div>
+
+  <div class="grid">
+    <!-- KB -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-kb">🗂</div>
+        <h3>Knowledge Base</h3>
+        <span class="card-desc">facts &amp; rules (.pl)</span>
+      </div>
+      <div class="card-body">
+        <textarea id="kb" spellcheck="false">parent(ali,sara).
+parent(ali,omar).
+parent(sara,lina).
+
+grandparent(X,Z) :- parent(X,Y), parent(Y,Z).
+sibling(X,Y) :- parent(P,X), parent(P,Y), X \= Y.
+</textarea>
+      </div>
+    </div>
+
+    <!-- Query + Output -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon icon-q">⚡</div>
+        <h3>Query</h3>
+        <span id="pill" class="idle"><span class="dot"></span>&nbsp;Idle</span>
+      </div>
+      <div class="card-body">
+        <input id="q" type="text" value="grandparent(ali, Who)." placeholder="e.g. sibling(sara, Who)." spellcheck="false" />
+        <div class="query-row">
+          <button id="btn">▶&nbsp; Run Query</button>
+        </div>
+      </div>
+      <div class="card-header" style="border-top:1px solid var(--border);">
+        <div class="icon icon-out">📋</div>
+        <h3>Output</h3>
+        <span class="card-desc">JSON result</span>
+      </div>
+      <div class="card-body">
+        <pre id="out">— run a query to see results —</pre>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <p class="footer-lu">Lebanese University &nbsp;·&nbsp; كلية الهندسة &nbsp;·&nbsp; Faculty of Engineering</p>
+    <p>
+      &copy; 2025 <strong style="color:rgba(255,255,255,.7)">Dr. Mohamad Aoude</strong>.
+      Released under the
+      <a href="https://opensource.org/licenses/MIT" target="_blank" rel="noopener">MIT Open Source License</a>.
+    </p>
+    <p class="license-block">
+      MIT License — Permission is hereby granted, free of charge, to any person obtaining a copy of this software
+      to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software,
+      subject to the condition that the above copyright notice is included in all copies or substantial portions.
+    </p>
+  </div>
+</footer>
+
+<script>
+  const btn  = document.getElementById('btn');
+  const out  = document.getElementById('out');
+  const pill = document.getElementById('pill');
+
+  function setStatus(cls, label, pulsing = false) {
+    pill.className = cls;
+    pill.innerHTML = `<span class="dot${pulsing ? ' pulse' : ''}"></span>&nbsp;${label}`;
+  }
+
+  btn.onclick = async () => {
+    btn.disabled = true;
+    out.className = '';
+    out.textContent = '⏳  Running query…';
+    setStatus('run', 'Running…', true);
+
+    const kb = document.getElementById('kb').value;
+    const q  = document.getElementById('q').value;
+
+    try {
+      const res = await fetch('/run', {
+        method : 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body   : JSON.stringify({ kb, query: q })
+      });
+      const txt = await res.text();
+      let parsed;
+      try { parsed = JSON.parse(txt); } catch(e) { parsed = null; }
+
+      if (parsed) {
+        const isOk = parsed.ok !== false;
+        out.className = isOk ? 'ok' : 'err';
+        out.textContent = JSON.stringify(parsed, null, 2);
+        setStatus(isOk ? 'ok' : 'err',
+                  isOk ? `${(parsed.solutions || []).length} solution(s)` : 'Error');
+      } else {
+        out.className = 'err';
+        out.textContent = txt;
+        setStatus('err', 'Raw error');
+      }
+    } catch (e) {
+      out.className = 'err';
+      out.textContent = '⚠  Network error: ' + e.message;
+      setStatus('err', 'Network error');
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  document.getElementById('q').addEventListener('keydown', e => {
+    if (e.key === 'Enter') btn.click();
+  });
+</script>
+</body>
+</html>
